@@ -23,6 +23,12 @@ Individual skills also keep their own changelogs under `skills/<name>/CHANGELOG.
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [1.5.1] - 2026-12-15
+
+### 🔒 Security
+
+- [`shellui`](skills/shellui/) skill 1.3.1: keep authentication out of model context, treat retrieved content as data, and require explicit authorization for state changes.
+
 ## [1.5.0] - 2026-11-26
 
 ### ✨ Feature
