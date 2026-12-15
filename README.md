@@ -14,7 +14,13 @@ Install the core skill for a Shellui project:
 npx skills add shellui/skills --skill shellui
 ```
 
-Add `-g` to install it for every project on your machine. Install every skill in the repository, or list them before you choose:
+For PDFs and printed documents, install `print` and `shellui` together so the templates and reference are available locally:
+
+```bash
+npx skills add shellui/skills --skill print shellui
+```
+
+Add `-g` to install skills for every project on your machine. Install every skill in the repository, or list them before you choose:
 
 ```bash
 npx skills add shellui/skills --all
