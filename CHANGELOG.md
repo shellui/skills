@@ -23,6 +23,17 @@ Individual skills also keep their own changelogs under `skills/<name>/CHANGELOG.
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [1.5.2] - 2026-12-15
+
+### 📚 Documentation
+
+- README lists the install command for every skill, links the skills.sh repository page, and says which skills to install for a task
+- Add `skills.sh.json` to group the skills.sh repository page into Core, Guidelines and Print
+
+### 🏗 Chore
+
+- `scripts/check-skills.py` validates `skills.sh.json` and the skills it references
+
 ## [1.5.1] - 2026-12-15
 
 ### 🔒 Security
