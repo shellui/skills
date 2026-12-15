@@ -1,6 +1,6 @@
 # Config
 
-Use one mode: `shellui.config.json` (preferred), or split `shellui.<section>.config.json` files, never both. Legacy `shellui.config.ts`: run `shellui config migrate`.
+Use one mode: `shellui.config.json` (preferred), or split `shellui.<section>.config.json` files, never both. For legacy `shellui.config.ts`, propose `shellui config migrate`; run it only after the person approves rewriting the named config and keep the backup.
 
 Start from [../assets/shellui.config.example.json](../assets/shellui.config.example.json). Keep `"$schema": "./node_modules/@shellui/core/schemas/shellui.config.schema.json"`. The schema is the field reference.
 
