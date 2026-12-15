@@ -1,0 +1,21 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Core",
+      "description": "Build, run and ship a Shellui project: config, CLI, SDK, frames and auth, and the MCP server.",
+      "skills": ["shellui"]
+    },
+    {
+      "title": "Guidelines",
+      "description": "Public Shellui guidelines: the index, page composition, writing and web design.",
+      "skills": ["guidelines", "design-md", "writing-guidelines", "web-design-guidelines"]
+    },
+    {
+      "title": "Print",
+      "description": "PDFs, reports, decks and other printed documents from the brand kit templates.",
+      "skills": ["print"]
+    }
+  ]
+}

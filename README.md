@@ -2,21 +2,32 @@
 
 Official [Agent Skills](https://agentskills.io) for Shellui: config, CLI, SDK, and conventions for coding agents. Shellui is AI native.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![skills.sh](https://skills.sh/b/shellui/skills)](https://skills.sh/shellui/skills)
 
-Install a skill and your coding agent knows how to build with Shellui: the `shellui.config.json` format, the CLI, the SDK, naming, the house guidelines, and the [Model Context Protocol (MCP) server](https://shellui.com/mcp/). The skills stay small and link to [docs.shellui.com](https://docs.shellui.com), [shellui.com/guidelines](https://shellui.com/guidelines/), and the [brand kit PDF](https://shellui.com/brand-assets/shellui-brand-kit-v1.pdf) for depth. Listed on [skills.sh](https://skills.sh/shellui/skills/shellui).
+Install a skill and your coding agent knows how to build with Shellui: the `shellui.config.json` format, the CLI, the SDK, naming, the house guidelines, and the [Model Context Protocol (MCP) server](https://shellui.com/mcp/). The skills stay small and link to [docs.shellui.com](https://docs.shellui.com), [shellui.com/guidelines](https://shellui.com/guidelines/), and the [brand kit PDF](https://shellui.com/brand-assets/shellui-brand-kit-v1.pdf) for depth.
 
-## Get started
+## Install
+
+Install the core skill for a Shellui project:
 
 ```bash
 npx skills add shellui/skills --skill shellui
 ```
 
-Add `-g` to install it for every project on your machine. Update with `npx skills update`. To install by hand, copy `skills/<name>/` into `.agents/skills/<name>/` or `.cursor/skills/<name>/`.
+Add `-g` to install it for every project on your machine. Install every skill in the repository, or list them before you choose:
+
+```bash
+npx skills add shellui/skills --all
+npx skills add shellui/skills --list
+```
+
+Update installed skills with `npx skills update`. To install by hand, copy `skills/<name>/` into `.agents/skills/<name>/` or `.cursor/skills/<name>/`.
 
 New to Shellui? Point your agent at [shellui.ai](https://shellui.ai) first. To work in your Shellui companies, connect `https://ai.shellui.com/mcp`. Setup is on [Shellui MCP](https://shellui.com/mcp/).
 
 ## Skills
+
+All six skills are published on [skills.sh/shellui/skills](https://skills.sh/shellui/skills). The repository page groups them into Core, Guidelines and Print with [`skills.sh.json`](skills.sh.json).
 
 | Skill | What it gives the agent |
 | --- | --- |
@@ -27,10 +38,22 @@ New to Shellui? Point your agent at [shellui.ai](https://shellui.ai) first. To w
 | [`writing-guidelines`](skills/writing-guidelines/) | Fetches the [writing guide](https://shellui.com/guidelines/writing/) and reviews prose |
 | [`web-design-guidelines`](skills/web-design-guidelines/) | Fetches the [web design guide](https://shellui.com/guidelines/web-design/) and reviews UI |
 
+Install any skill by name:
+
 ```bash
+npx skills add shellui/skills --skill shellui
 npx skills add shellui/skills --skill print
+npx skills add shellui/skills --skill guidelines
+npx skills add shellui/skills --skill design-md
 npx skills add shellui/skills --skill writing-guidelines
+npx skills add shellui/skills --skill web-design-guidelines
 ```
+
+### Which skill to install
+
+- Build, run or ship a Shellui project: install `shellui`.
+- Make a PDF or printed document: install `print` and `shellui`. The print templates live in `shellui`.
+- Write, review or restyle Shellui pages: install `guidelines`, `design-md`, `writing-guidelines` and `web-design-guidelines`.
 
 `print` reads the templates in [`shellui`](skills/shellui/). The guideline skills are thin wrappers. The handbooks live in [shellui/website](https://github.com/shellui/website) under `content/guidelines/`.
 
@@ -40,11 +63,11 @@ npx skills add shellui/skills --skill writing-guidelines
 - Guideline skills fetch public URLs. Do not paste handbook bodies here.
 - When the CLI, the SDK or the config changes, update the matching skill and bump its `metadata.version` and `CHANGELOG.md`.
 - When a guideline version changes on shellui.com, bump the wrapper `metadata.version` to match.
-- Add new skills under `skills/<name>/` with a valid `SKILL.md`, and note catalog changes in [CHANGELOG.md](CHANGELOG.md).
+- Add new skills under `skills/<name>/` with a valid `SKILL.md`, update `skills.sh.json` groupings and the skills table in this README, and note catalog changes in [CHANGELOG.md](CHANGELOG.md).
 
 ### Pull request checks
 
-GitHub Actions validates each skill with the Agent Skills reference validator, checks relative Markdown links in the repository, and runs Cisco's local static and behavioral security analyzers on the checked-out skill directories. Findings rated high or critical fail the job. The job uses no secrets and does not install skills into an agent or open their external links.
+GitHub Actions validates each skill with the Agent Skills reference validator, checks relative Markdown links and `skills.sh.json` in the repository, and runs Cisco's local static and behavioral security analyzers on the checked-out skill directories. Findings rated high or critical fail the job. The job uses no secrets and does not install skills into an agent or open their external links.
 
 Run the same checks locally with [uv](https://docs.astral.sh/uv/):
 
