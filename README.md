@@ -42,6 +42,21 @@ npx skills add shellui/skills --skill writing-guidelines
 - When a guideline version changes on shellui.com, bump the wrapper `metadata.version` to match.
 - Add new skills under `skills/<name>/` with a valid `SKILL.md`, and note catalog changes in [CHANGELOG.md](CHANGELOG.md).
 
+### Pull request checks
+
+GitHub Actions validates each skill with the Agent Skills reference validator, checks relative Markdown links in the repository, and runs Cisco's local static and behavioral security analyzers on the checked-out skill directories. Findings rated high or critical fail the job. The job uses no secrets and does not install skills into an agent or open their external links.
+
+Run the same checks locally with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --python 3.12 --from cisco-ai-skill-scanner==2.3.2 skill-scanner scan-all skills \
+  --recursive --use-behavioral --fail-on-severity high \
+  --format table --format json --output-json /tmp/shellui-skill-scan.json
+uv run --python 3.12 scripts/check-skills.py --scan-report /tmp/shellui-skill-scan.json
+```
+
+This is a pre-merge check, not the hosted skills.sh audit. Relative links to sibling skills are checked in the repository; they may still require installing the sibling skill separately. Live documentation, fonts, and other external resources can change without a PR here. Keep security rules in the skill itself, use external documentation as reference data, and pin any external executable dependency to a reviewed version. Review live first-party handbooks in their source repository.
+
 ## Shellui projects
 
 | Project | What it does |

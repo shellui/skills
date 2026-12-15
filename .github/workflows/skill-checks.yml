@@ -1,0 +1,27 @@
+name: Skill checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - name: Scan checked-out skill directories
+        run: |
+          uvx --python 3.12 --from cisco-ai-skill-scanner==2.3.2 skill-scanner scan-all skills \
+            --recursive --use-behavioral --fail-on-severity high \
+            --format table --format json --output-json "$RUNNER_TEMP/skill-scan.json"
+      - name: Validate skill packages and local links
+        run: uv run --python 3.12 scripts/check-skills.py --scan-report "$RUNNER_TEMP/skill-scan.json"
