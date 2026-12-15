@@ -23,6 +23,17 @@ Individual skills also keep their own changelogs under `skills/<name>/CHANGELOG.
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [Unreleased]
+
+### 📚 Documentation
+
+- Recommend installing `print` and `shellui` together for local templates.
+- Correct the Shellui CLI’s Node.js requirement and sync design, writing, and web design wrapper metadata with their published handbooks.
+
+### 🔒 Security
+
+- Pin the tiny SDK’s no-bundler CDN example to an exact version.
+
 ## [1.5.2] - 2026-12-15
 
 ### 📚 Documentation

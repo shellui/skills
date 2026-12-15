@@ -1,6 +1,6 @@
 # CLI
 
-`npm i -D @shellui/cli` (bin `shellui`, Node >= 18).
+`npm i -D @shellui/cli` (bin `shellui`). The current CLI requires Node.js `>=22.12.0`.
 
 | Command                                    | Purpose                                         |
 | ------------------------------------------ | ----------------------------------------------- |

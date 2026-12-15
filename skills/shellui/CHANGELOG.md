@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2
+
+- Document the current CLI’s Node.js minimum (`22.12.0`).
+- Prefer the tiny SDK package import and pin the no-bundler CDN example to `0.10.3`.
+
 ## 1.3.1
 
 - Keep authentication in the person’s native client or terminal, outside model context.

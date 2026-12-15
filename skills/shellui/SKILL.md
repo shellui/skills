@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: shellui
-  version: '1.3.1'
+  version: '1.3.2'
   shellui: '>=0.7.0-alpha.5'
 ---
 

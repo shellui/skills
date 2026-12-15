@@ -35,6 +35,6 @@ shellui.applyTheme();
 shellui.on('theme', () => shellui.applyTheme());
 ```
 
-CDN: `https://cdn.jsdelivr.net/npm/@shellui/sdk/dist/shellui.tiny.js` (sets `window.shellui`). No auth, storage or overlays.
+Prefer the package import above. For a page without a bundler, use the pinned CDN build `https://cdn.jsdelivr.net/npm/@shellui/sdk@0.10.3/dist/shellui.tiny.js` (sets `window.shellui`). Review the new version before updating the pin. No auth, storage or overlays.
 
 `layout: "windows"` is shell config. Do not build windowing inside an iframe.

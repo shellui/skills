@@ -6,7 +6,7 @@ description: >-
 license: MIT
 metadata:
   author: shellui
-  version: '1.1.0'
+  version: '2.2.0'
 ---
 
 # Web design guidelines
